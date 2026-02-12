@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Islamic Prayer Time Tracker</title>
+    <meta name="description" content="Accurate Islamic prayer times, smart reminders, and Qibla direction.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1A4D2E">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="location-info">
+                <span class="city" id="city-name">Detecting Location...</span>
+                <span class="hijri-date" id="hijri-date">Loading Date...</span>
+            </div>
+            <button id="settings-btn" class="icon-btn" aria-label="Settings">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Next Prayer Highlight -->
+            <section class="next-prayer-card" id="next-prayer-card">
+                <div class="next-prayer-info">
+                    <p class="label">Next Prayer</p>
+                    <h2 class="prayer-name" id="next-prayer-name">--</h2>
+                    <h1 class="countdown" id="countdown">--:--:--</h1>
+                </div>
+            </section>
+
+            <!-- Daily Prayer List -->
+            <section class="prayer-list" id="prayer-list">
+                <!-- Prayer items will be injected here via JS -->
+                <div class="loading-spinner">Loading Prayers...</div>
+            </section>
+
+            <!-- Weekly View Section -->
+            <section class="weekly-view hidden" id="weekly-view">
+                <div class="weekly-header">
+                    <h3>Weekly Schedule</h3>
+                </div>
+                <div class="weekly-table-container" id="weekly-table-container">
+                    <!-- Weekly items injected here -->
+                </div>
+            </section>
+
+            <!-- View Toggle -->
+            <div class="view-toggle-container">
+                <button id="view-toggle-btn" class="secondary-btn">Show Weekly View</button>
+            </div>
+
+            <!-- Qibla Section -->
+            <section class="qibla-card" id="qibla-section">
+                <h3>Qibla Direction</h3>
+                <div class="compass-container">
+                    <div class="compass" id="qibla-compass">
+                        <div class="arrow"></div>
+                    </div>
+                    <p id="qibla-status">Point device towards Qibla</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button id="close-settings" class="icon-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label for="calc-method">Calculation Method</label>
+                        <select id="calc-method">
+                            <option value="2">ISNA (North America)</option>
+                            <option value="3">Muslim World League</option>
+                            <option value="4">Umm Al-Qura (Makkah)</option>
+                            <option value="5">Egyptian General Authority</option>
+                            <option value="1">Karachi</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="enable-notifications">Enable Notifications</label>
+                        <input type="checkbox" id="enable-notifications">
+                    </div>
+                    <div class="setting-item">
+                        <label for="enable-adhan">Play Adhan</label>
+                        <input type="checkbox" id="enable-adhan">
+                    </div>
+                    <div class="setting-item">
+                        <label class="manual-loc-label">Manual Location</label>
+                        <input type="text" id="manual-city" placeholder="City">
+                        <input type="text" id="manual-country" placeholder="Country">
+                        <button id="update-location-btn">Update Location</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/notifications.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/prayer-times.js"></script>
+    <script src="js/qibla.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('SW Registered!', reg))
+                    .catch(err => console.log('SW Failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

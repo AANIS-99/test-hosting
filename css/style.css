@@ -1,0 +1,425 @@
+:root {
+    --primary-color: #1A4D2E;
+    /* Dark Green */
+    --accent-color: #D4AF37;
+    /* Soft Gold */
+    --bg-color: #F8F5E9;
+    /* Soft Beige */
+    --card-bg: #FFFFFF;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --success-color: #2E7D32;
+    --modal-overlay: rgba(0, 0, 0, 0.5);
+
+    /* Dark Mode overrides via class */
+    --dark-primary: #121212;
+    --dark-card: #1E1E1E;
+    --dark-text: #E0E0E0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+.hijri-date,
+.prayer-name {
+    font-family: 'Amiri', serif;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.city {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.hijri-date {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-color);
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background-color: rgba(26, 77, 46, 0.1);
+}
+
+/* Next Prayer Card */
+.next-prayer-card {
+    background: linear-gradient(135deg, var(--primary-color), #2E5E40);
+    color: #fff;
+    padding: 24px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(26, 77, 46, 0.2);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.next-prayer-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    animation: rotate 20s linear infinite;
+}
+
+.next-prayer-info {
+    position: relative;
+    z-index: 1;
+}
+
+.label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.prayer-name {
+    font-size: 2.5rem;
+    margin: 8px 0;
+    font-weight: 700;
+}
+
+.countdown {
+    font-size: 3.5rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Prayer List */
+.prayer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.prayer-item {
+    background-color: var(--card-bg);
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.prayer-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.prayer-item.active {
+    border: 2px solid var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.05);
+}
+
+.prayer-item .name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.prayer-item .time {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Bottom sheet on mobile */
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 480px;
+    /* Match app container */
+    border-radius: 20px 20px 0 0;
+    padding: 24px;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal.visible .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.setting-item {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setting-item label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.setting-item select,
+.setting-item input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.setting-item button {
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Qibla Compass */
+.qibla-card {
+    margin-top: 24px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.compass-container {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.compass {
+    width: 150px;
+    height: 150px;
+    border: 4px solid var(--accent-color);
+    border-radius: 50%;
+    position: relative;
+    background: radial-gradient(#fff, #f0f0f0);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.arrow {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 60px solid var(--primary-color);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translate(-50%, -100%) rotate(0deg);
+    /* Rotation will be applied by JS */
+    transition: transform 0.5s cubic-bezier(0.4, 2, 0.55, 0.44);
+}
+
+.compass::after {
+    /* North Marker */
+    content: 'N';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+/* Desktop override for Modal */
+@media (min-width: 481px) {
+    .modal {
+        align-items: center;
+    }
+
+    .modal-content {
+        border-radius: 20px;
+        width: 90%;
+    }
+}
+
+.jumuah-alert {
+    background-color: rgba(212, 175, 55, 0.2);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    animation: fadeIn 0.5s;
+}
+
+/* Weekly View */
+.weekly-view {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.weekly-header h3 {
+    margin-bottom: 16px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.weekly-table-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.weekly-row {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(5, 1fr);
+    padding: 8px 4px;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: center;
+    text-align: center;
+}
+
+.weekly-row.header {
+    font-weight: 700;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 12px;
+}
+
+.weekly-row:last-child {
+    border-bottom: none;
+}
+
+.today-highlight {
+    background-color: rgba(212, 175, 55, 0.15);
+    border-radius: 8px;
+    font-weight: 600;
+    border: 1px solid var(--accent-color);
+}
+
+/* View Toggle */
+.view-toggle-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
